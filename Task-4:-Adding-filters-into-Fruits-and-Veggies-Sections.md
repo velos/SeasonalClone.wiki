@@ -111,7 +111,7 @@ class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapt
 }
 ```
 
-## 3. Oh no! Some puppy pictures got mixed into the produce pictures. Use a filter to only show items with display = true value in metadata
+## 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with display = true value in metadata
 
 Just change your sortItemsByHeader method to use a filter for display = true
 
