@@ -52,9 +52,9 @@ Oh, you can remove the FAB. You won't need it.
 
 ### 1. Add both files (seasonal_metadata.json and seasonal_california.json) to assets directory
 
- seasonal_metadata.json: https://drive.google.com/file/d/1w5BQOje4-Hqk586gG5OWDH0O_LfPtnFo/view?usp=sharing
+ - seasonal_metadata.json: https://drive.google.com/file/d/1w5BQOje4-Hqk586gG5OWDH0O_LfPtnFo/view?usp=sharing
 
- seasonal_california.json: https://drive.google.com/open?id=1D0NgqCuaQAr0ilATxE7uulXtgn0rSMVb
+ - seasonal_california.json: https://drive.google.com/open?id=1D0NgqCuaQAr0ilATxE7uulXtgn0rSMVb
 
 Check out both files and see the type of data they have and how they are connected.
 
@@ -98,4 +98,43 @@ Run the app, and you should see a list of California produce items with either "
 
 
 ![task2_complete](http://i65.tinypic.com/23huezc.png)
- 
+
+
+***
+
+# Task 3: Create Custom BrowseItemView and Show Images
+
+### 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
+
+### 2. Add image property to ProduceItem if you haven't already.
+
+### 3. Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
+
+If everything went well, you should see a list of produce items with images!
+
+![task3_complete](http://i66.tinypic.com/wvrbir.png)
+
+
+***
+
+# Task 4: Adding filters into Fruits and Veggies Sections
+
+### 1. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
+
+#### Create a custom HeaderItemView and corresponding item_header.xml layout for the section headers.
+
+### 2. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
+
+### 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with `display = true` value in metadata
+
+Just change your sorting functionality to use a filter for display = true
+
+Here's an example of what it should look like at the end:
+
+![task1_complete2](http://i67.tinypic.com/ix7gop.png)  ![task4_complete1](http://i63.tinypic.com/5loxex.png) 
+
+### *Bonus: Use a viewpager to show fruits in one tab, and veggies in another tab.
+
+### **Bonus: Show items that are “new” this month as a separate section.
+
+
