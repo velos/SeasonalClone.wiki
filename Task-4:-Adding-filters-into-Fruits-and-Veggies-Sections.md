@@ -1,4 +1,4 @@
-## 1. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Veggies” and “Fruits”
+## 1. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
 
 Create a custom HeaderItemView and corresponding item_header.xml layout for the section headers.
 
@@ -128,7 +128,10 @@ if (displayItems.isNotEmpty()) {
 }
 ```
 
-Here's what 
+Here's an example of what it should look like at the end:
+
+![task1_complete2](http://i67.tinypic.com/ix7gop.png)  ![task4_complete1](http://i63.tinypic.com/5loxex.png) 
+
 
 ## *Bonus: Use a viewpager to show fruits in one tab, and veggies in another tab.
 ## **Bonus: Show items that are “new” this month as a separate section.
