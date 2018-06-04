@@ -1,3 +1,5 @@
+**Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
+
 ## 1. Add both files (seasonal_metadata.json and seasonal_california.json) to assets directory
 
  seasonal_metadata.json: https://drive.google.com/file/d/1w5BQOje4-Hqk586gG5OWDH0O_LfPtnFo/view?usp=sharing
