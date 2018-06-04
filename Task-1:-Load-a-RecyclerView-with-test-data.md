@@ -73,14 +73,7 @@ private val recyclerView: RecyclerView by bindView(R.id.rvProduce)
 ```
 
 ## Use a RecyclerView/adapter for loading data
-
-We'll need to inflate view in our adapter, and it seems useful to create as an extension function if we'll be reusing it. Try creating an extension function for Context.inflate.
-
-```kotlin
-fun Context.inflate(@LayoutRes resource: Int, root: ViewGroup?, attachToRoot: Boolean): View =
-        LayoutInflater.from(this).inflate(resource, root, attachToRoot)
-```
-
+Create the adapter for loading a list of ProduceItems.
 
 ```kotlin
 class SeasonalAdapter(private var items: List<ProduceItem>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -114,6 +107,14 @@ class SeasonalAdapter(private var items: List<ProduceItem>) : RecyclerView.Adapt
 
     }
 }
+```
+We'll need to inflate view in our adapter, and it seems useful to create as an extension function if we'll be reusing it. Try creating an extension function for Context.inflate for the situation where you need to use 
+`LayoutInflater.from(this).inflate(resource, root, attachToRoot)` in your adapter.
+
+
+```kotlin
+fun Context.inflate(@LayoutRes resource: Int, root: ViewGroup?, attachToRoot: Boolean): View =
+        LayoutInflater.from(this).inflate(resource, root, attachToRoot)
 ```
 
 ## Create a list of fake ProduceItems and populate into the recycler view.
