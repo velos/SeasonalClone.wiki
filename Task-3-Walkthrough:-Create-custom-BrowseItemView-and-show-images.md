@@ -1,3 +1,5 @@
+**Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
+
 ## 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
 
 ```kotlin
