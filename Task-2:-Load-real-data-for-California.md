@@ -132,5 +132,7 @@ private fun parseJSONFile(jsonString: String, stateJSONString: String): List<Pro
 }
 ```
 Run the app, and you should see a list of California produce items with either "Fruit" or "Vegetable" produce type.
+
+
 ![task2_complete](http://i65.tinypic.com/23huezc.png)
  
