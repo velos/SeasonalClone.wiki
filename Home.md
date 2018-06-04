@@ -2,7 +2,7 @@ We have a series of tasks for building out SeasonalClone, an Android app to help
 
 Check out https://bit.ly/2J31WqQ to see the original app.
 
-You can refer to the task wikis on the right if necessary, but we recommend trying out each of these tasks on your own first.
+You can refer to the task walkthroughs on the right if necessary, but we recommend trying out each of these tasks on your own first.
 
 # Task 1: Load a RecyclerView with test data
 
