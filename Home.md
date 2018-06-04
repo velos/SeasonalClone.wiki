@@ -44,3 +44,58 @@ val items = listOf(ProduceItem("Apples", "Fruit", "Apples are red."),
 ![task1_finished](http://i67.tinypic.com/25irnsk.png)
 
 Oh, you can remove the FAB. You won't need it.
+
+
+***
+
+# Task 2: Load Real Data for California
+
+### 1. Add both files (seasonal_metadata.json and seasonal_california.json) to assets directory
+
+ seasonal_metadata.json: https://drive.google.com/file/d/1w5BQOje4-Hqk586gG5OWDH0O_LfPtnFo/view?usp=sharing
+
+ seasonal_california.json: https://drive.google.com/open?id=1D0NgqCuaQAr0ilATxE7uulXtgn0rSMVb
+
+Check out both files and see the type of data they have and how they are connected.
+
+### 2. Add Google gson (github.com/google/gson) to build.gradle. We'll use this for parsing JSON data.
+ 
+### 3. Fill in your ProduceItem model to mimic the JSON files. Allow GSON to deserialize your JSON into fields using `@SerializedName` for your client models. 
+
+### 4. Parse seasonal_metadata JSON file into a list of ProduceItems. 
+
+#### Use AssetManager to open file, and parse JSON:
+
+```kotlin
+    val assetManager = context.assets
+    val metadataFile = assetManager.open("seasonal_metadata.json")
+    val metadata = metadataFile.readBytes().toString(Charset.defaultCharset())
+```
+
+In order to parse the JSON file, use GSONBuilder:
+
+```kotlin
+val gsonBuilder = GsonBuilder().setPrettyPrinting().create()
+
+//parse seasonal_metadata
+val produceItemList: List<ProduceItem> = gsonBuilder.fromJson(jsonString, object :
+   TypeToken<List<ProduceItem>>() {}.type)
+```
+
+### 5. Populate your RecyclerView with ProduceItems in June for California. All produce names and descriptions are in seasonal_metadata, and California items are in seasonal_california. You can connect them by id. Hint: try map and filter
+
+#### In MainActivity’s onCreate(), replace fake data with the real list of ProduceItems.
+
+At this point, if you run the app, you should be able to see a list of all of the ProduceItems from the metadata file. 
+
+#### Now, we want to only see produce in June for California, so let's deserialize more data classes.
+Mimic the json structure, and you will be able to come up with data classes that encapsulate all of the JSON fields.
+
+
+#### Then, fix your parsing method to parse seasonal_california and apply a map/filter to only show California items in June.
+
+Run the app, and you should see a list of California produce items with either "Fruit" or "Vegetable" produce type.
+
+
+![task2_complete](http://i65.tinypic.com/23huezc.png)
+ 
