@@ -4,16 +4,18 @@
 
  seasonal_california.json: https://drive.google.com/open?id=1D0NgqCuaQAr0ilATxE7uulXtgn0rSMVb
 
-## 2. Use Google gson (github.com/google/gson) to build.gradle.
+Check out both files and see the type of data they have and how they are connected.
+
+## 2. Add Google gson (github.com/google/gson) to build.gradle. We'll use this for parsing JSON data.
 
 ```kotlin
 // https://github.com/google/gson
 implementation 'com.google.code.gson:gson:2.8.2'
 ```
  
-## 3. Fill in your client models to mimic the JSON files. Allow GSON to deserialize your JSON into fields using `@SerializedName` for your client models. 
+## 3. Fill in your ProduceItem model to mimic the JSON files. Allow GSON to deserialize your JSON into fields using `@SerializedName` for your client models. 
 
-Your data classes will look similar to this:
+Your data class will look similar to this:
 
 ```kotlin
 data class ProduceItem(
@@ -24,32 +26,7 @@ data class ProduceItem(
 )
 ```
 
-```kotlin
-data class ProduceByState(
-        @SerializedName("ID") val id: String,
-        @SerializedName("months") val months: ProduceMonth
-)
-```
-
-```kotlin
-data class ProduceMonth(
-        @SerializedName("January") val january: Boolean,
-        @SerializedName("February") val february: Boolean,
-        @SerializedName("March") val march: Boolean,
-        @SerializedName("April") val april: Boolean,
-        @SerializedName("May") val may: Boolean,
-        @SerializedName("June") val june: Boolean,
-        @SerializedName("July") val july: Boolean,
-        @SerializedName("August") val august: Boolean,
-        @SerializedName("September") val september: Boolean,
-        @SerializedName("October") val october: Boolean,
-        @SerializedName("November") val november: Boolean,
-        @SerializedName("December") val december: Boolean
-)
-```
-
-## 4. Parse JSON files into a list of ProduceItems. All produce names and descriptions are in seasonal_metadata, and California items are in seasonal_california. You can connect them by id. Hint: try map and filter
-
+## 4. Parse seasonal_metadata JSON file into a list of ProduceItems. 
 
 Declare the strings for the files:
 
@@ -75,8 +52,61 @@ fun getProduceItemsFromJSON(context: Context): List<ProduceItem> {
 }
 ```
 
-
 In order to parse the JSON file, use GSONBuilder:
+
+```kotlin
+private fun parseJSONFile(jsonString: String, stateJSONString: String): List<ProduceItem> {
+
+    val gsonBuilder = GsonBuilder().setPrettyPrinting().create()
+
+    //parse seasonal_metadata
+    val produceItemList: List<ProduceItem> = gsonBuilder.fromJson(jsonString, object :
+            TypeToken<List<ProduceItem>>() {}.type)
+
+    return produceItemList
+}
+```
+
+## 5. Populate your RecyclerView with ProduceItems in June for California. All produce names and descriptions are in seasonal_metadata, and California items are in seasonal_california. You can connect them by id. Hint: try map and filter
+
+In MainActivity’s onCreate(), replace fake data with a call to getProduceItemsFromJSON()
+
+```kotlin
+//retrieve data from json files
+val items = getProduceItemsFromJSON(this)
+```
+
+At this point, if you run the app, you should be able to see a list of all of the ProduceItems from the metadata file. 
+
+Now, we want to only see produce in June for California, so let's deserialize more data classes.
+Mimic the json structure, and you will be able to come up with data classes that look similar to this:
+
+```kotlin
+data class ProduceByState(
+        @SerializedName("ID") val id: String,
+        @SerializedName("months") val months: ProduceMonth
+)
+```
+
+```kotlin
+data class ProduceMonth(
+        @SerializedName("January") val january: Boolean,
+        @SerializedName("February") val february: Boolean,
+        @SerializedName("March") val march: Boolean,
+        @SerializedName("April") val april: Boolean,
+        @SerializedName("May") val may: Boolean,
+        @SerializedName("June") val june: Boolean,
+        @SerializedName("July") val july: Boolean,
+        @SerializedName("August") val august: Boolean,
+        @SerializedName("September") val september: Boolean,
+        @SerializedName("October") val october: Boolean,
+        @SerializedName("November") val november: Boolean,
+        @SerializedName("December") val december: Boolean
+)
+```
+
+
+Then, fix your parsing method to parse seasonal_california and apply a map/filter to only show California items in June.
 
 ```kotlin
 private fun parseJSONFile(jsonString: String, stateJSONString: String): List<ProduceItem> {
@@ -101,17 +131,6 @@ private fun parseJSONFile(jsonString: String, stateJSONString: String): List<Pro
     return juneProduce
 }
 ```
-
-
-## 5. Populate your RecyclerView with ProduceItems in June for California.
-
-In MainActivity’s onCreate(), replace fake data with a call to getProduceItemsFromJSON()
-
-```kotlin
-//retrieve data from json files
-val items = getProduceItemsFromJSON(this)
-```
-
 Run the app, and you should see a list of California produce items with either "Fruit" or "Vegetable" produce type.
 ![task2_complete](http://i65.tinypic.com/23huezc.png)
  
