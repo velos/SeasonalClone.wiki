@@ -13,17 +13,24 @@ You can refer to the task walkthroughs on the right if necessary, but we recomme
 
 ###  2. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
 
+#### Relevant reading: [Kotlin Data Classes](https://kotlinlang.org/docs/reference/data-classes.html)
+
 ### 3. Use bindView/Kotterknife for binding views using KotterKnife  at https://github.com/JakeWharton/kotterknife
 
 You can just copy ButterKnife.kt into your project: [ButterKnife.kt](https://github.com/JakeWharton/kotterknife/blob/master/src/main/kotlin/kotterknife/ButterKnife.kt)
 
-In your MainActivity, make sure you use it to bind to the RecyclerView:
+#### Relevant reading: [What's ButterKnife?](https://github.com/JakeWharton/butterknife)
+
+In your MainActivity, make sure you use it to bind to the RecyclerView.
 
 #### Use a RecyclerView/adapter for loading data
 - Create the adapter for loading a list of ProduceItems.
 
 - We'll need to inflate view in our adapter, and it seems useful to create as an extension function if we'll be reusing it. Try creating an extension function for Context.inflate for the situation where you need to use 
 `LayoutInflater.from(this).inflate(resource, root, attachToRoot)` in your adapter.
+
+#### Relevant reading: [RecyclerView/Adapters in Java](https://guides.codepath.com/android/using-the-recyclerview)
+#### Relevant reading: [Kotlin Extensions](https://kotlinlang.org/docs/reference/extensions.html)
 
 ### 4. Create a list of fake ProduceItems and populate into the recycler view.
 
