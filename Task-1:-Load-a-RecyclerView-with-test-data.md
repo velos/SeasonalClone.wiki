@@ -1,3 +1,4 @@
+**Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
 
 ## 1. Create an item_produce.xml layout that shows name and type of produce underneath in the recycler view. Something like this:
 
