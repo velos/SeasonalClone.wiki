@@ -1,3 +1,5 @@
+**Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
+
 ## 1. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
 
 Create a custom HeaderItemView and corresponding item_header.xml layout for the section headers.
