@@ -13,7 +13,7 @@ You can refer to the task walkthroughs on the right if necessary, but we recomme
 
 ###  2. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
 
-#### Relevant reading: [Kotlin Data Classes](https://kotlinlang.org/docs/reference/data-classes.html)
+> [Kotlin Data Classes](https://kotlinlang.org/docs/reference/data-classes.html)
 
 ### 3. Use bindView/Kotterknife for binding views using KotterKnife  at https://github.com/JakeWharton/kotterknife
 
