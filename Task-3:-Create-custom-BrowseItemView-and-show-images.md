@@ -49,7 +49,7 @@ internal class BrowseItemView @JvmOverloads constructor(
 }
 ```
 
-## 2. Add image property to ProduceItem
+## 2. Add image property to ProduceItem if you haven't already.
 
 ```kotlin
 data class ProduceItem(
