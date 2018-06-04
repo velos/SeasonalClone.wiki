@@ -19,7 +19,7 @@ You can refer to the task walkthroughs on the right if necessary, but we recomme
 
 You can just copy ButterKnife.kt into your project: [ButterKnife.kt](https://github.com/JakeWharton/kotterknife/blob/master/src/main/kotlin/kotterknife/ButterKnife.kt)
 
-#### Relevant reading: [What's ButterKnife?](https://github.com/JakeWharton/butterknife)
+> [What's ButterKnife?](https://github.com/JakeWharton/butterknife)
 
 In your MainActivity, make sure you use it to bind to the RecyclerView.
 
@@ -29,8 +29,11 @@ In your MainActivity, make sure you use it to bind to the RecyclerView.
 - We'll need to inflate view in our adapter, and it seems useful to create as an extension function if we'll be reusing it. Try creating an extension function for Context.inflate for the situation where you need to use 
 `LayoutInflater.from(this).inflate(resource, root, attachToRoot)` in your adapter.
 
-#### Relevant reading: [RecyclerView/Adapters in Java](https://guides.codepath.com/android/using-the-recyclerview)
-#### Relevant reading: [Kotlin Extensions](https://kotlinlang.org/docs/reference/extensions.html)
+
+> [RecyclerView/Adapters in Java](https://guides.codepath.com/android/using-the-recyclerview)
+
+> [Kotlin Extensions](https://kotlinlang.org/docs/reference/extensions.html)
+
 
 ### 4. Create a list of fake ProduceItems and populate into the recycler view.
 
