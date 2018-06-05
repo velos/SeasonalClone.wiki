@@ -1,6 +1,6 @@
 We have a series of tasks for building out SeasonalClone, an Android app to help you get a list of seasonal fruits and veggies in your area (In these tasks, we'll be using California as an example).
 
-Check out https://bit.ly/2J31WqQ to see the original app.
+Check out https://bit.ly/2J31WqQ to see the original app. It is only meant to work in the United States.
 
 You can refer to the task walkthroughs on the right if necessary, but we recommend trying out each of these tasks on your own first.
 
