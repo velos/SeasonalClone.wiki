@@ -4,6 +4,7 @@ Check out https://bit.ly/2J31WqQ to see the original app. It is only meant to wo
 
 You can refer to the task walkthroughs on the right if necessary, but we recommend trying out each of these tasks on your own first.
 
+There are links for relevant reading under each of the tasks to help you out.
 
 # Task 1: Load a RecyclerView with test data
 
