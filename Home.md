@@ -4,6 +4,7 @@ Check out https://bit.ly/2J31WqQ to see the original app.
 
 You can refer to the task walkthroughs on the right if necessary, but we recommend trying out each of these tasks on your own first.
 
+
 # Task 1: Load a RecyclerView with test data
 
 ###  1. Create an item_produce.xml layout that shows name and type of produce underneath in the recycler view. Something like this:
