@@ -74,7 +74,7 @@ Check out both files and see the type of data they have and how they are connect
 
 ### 3. Fill in your ProduceItem model to mimic the JSON files. Allow GSON to deserialize your JSON into fields using `@SerializedName` for your client models. 
 
-> [Kotlin Data Class With GSON Example] https://stackoverflow.com/questions/44117970/kotlin-data-class-from-json-using-gson?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa
+> [Kotlin Data Class With GSON Example](https://stackoverflow.com/questions/44117970/kotlin-data-class-from-json-using-gson?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa)
 
 ### 4. Parse seasonal_metadata JSON file into a list of ProduceItems. 
 
@@ -120,13 +120,13 @@ Run the app, and you should see a list of California produce items with either "
 
 ### 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
 
-> [Custom Views in Kotlin] (https://antonioleiva.com/custom-views-android-kotlin/)
+> [Custom Views in Kotlin](https://antonioleiva.com/custom-views-android-kotlin/)
 
 ### 2. Add image property to ProduceItem if you haven't already.
 
 ### 3. Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
 
-> [How to Use Glide] (https://github.com/codepath/android_guides/wiki/Displaying-Images-with-the-Glide-Library)
+> [How to Use Glide](https://github.com/codepath/android_guides/wiki/Displaying-Images-with-the-Glide-Library)
 
 If everything went well, you should see a list of produce items with images!
 
@@ -145,7 +145,7 @@ This should be pretty similar to your BrowseItemView, but will only contain a St
 
 ### 2. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
 
-> [Heterogeneous Layouts in Android] (https://guides.codepath.com/android/Heterogenous-Layouts-inside-RecyclerView)
+> [Heterogeneous Layouts in Android](https://guides.codepath.com/android/Heterogenous-Layouts-inside-RecyclerView)
 
 ### 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with `display = true` value in metadata
 
