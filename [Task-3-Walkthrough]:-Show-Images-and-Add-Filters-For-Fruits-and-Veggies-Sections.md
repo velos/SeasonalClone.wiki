@@ -1,6 +1,8 @@
 **Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
 
-## 1. We want to show images for the produce! Add image property to ProduceItem if you haven't already.
+## 1. We want to show images for the produce! 
+
+Add image property to ProduceItem if you haven't already.
 
 ```kotlin
 data class ProduceItem(
@@ -10,22 +12,25 @@ data class ProduceItem(
 )
 ```
 
-### Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
+Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
 
-### Add Glide to build.gradle:
+Add Glide to build.gradle:
 
 ```kotlin
 //Glide for images
 implementation 'com.github.bumptech.glide:glide:4.4.0'
 ```
 
-### Add INTERNET permission to Manifest:
+Add INTERNET permission to Manifest:
 
 `<uses-permission android:name="android.permission.INTERNET" />`
 
 ## 2. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
 
-Create a custom HeaderItemView and corresponding item_header.xml layout for the section headers.
+Create an item_header.xml layout for the section headers.
+```xml
+xml here
+```
 
 ```kotlin
 internal class HeaderItemView @JvmOverloads constructor(
