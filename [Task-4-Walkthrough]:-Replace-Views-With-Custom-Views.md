@@ -151,23 +151,6 @@ class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapt
 }
 ```
 
-## 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with display = true value in metadata
-
-Just change your sortItemsByHeader method to use a filter for display = true
-
-```kotlin
-val displayItems = items.filter { item -> item.display }
-val sortedProduce = mutableListOf<Any>()
-if (displayItems.isNotEmpty()) {
-    sortedProduce.add( "Fruits")
-    sortedProduce.addAll(displayItems.filter { displayItem -> displayItem.type == FRUIT_TYPE })
-    sortedProduce.add("Veggies")
-    sortedProduce.addAll(displayItems.filter { displayItem ->
-        listOf(VEGETABLE_TYPE, HERB_TYPE, LEGUME_TYPE, NUT_TYPE).contains(displayItem.type)
-    })
-}
-```
-
 Here's an example of what it should look like at the end:
 
 ![task1_complete2](http://i67.tinypic.com/ix7gop.png)  ![task4_complete1](http://i63.tinypic.com/5loxex.png) 
