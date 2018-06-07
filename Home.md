@@ -13,7 +13,7 @@ There are links for relevant reading under each of the tasks to help you out.
 ![item_produce](http://i63.tinypic.com/oh785c.png)
 
 
-###  2. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
+###  2. Create a data model for ProduceItem with name and type. You will be needing this to populate a list of ProduceItems into the recyclerview.
 
 > [Kotlin Data Classes](https://kotlinlang.org/docs/reference/data-classes.html)
 
