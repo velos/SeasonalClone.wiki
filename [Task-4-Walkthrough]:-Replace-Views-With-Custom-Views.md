@@ -158,7 +158,3 @@ Here's an example of what it should look like at the end:
 
 ## *Bonus: Use a viewpager to show fruits in one tab, and veggies in another tab.
 ## **Bonus: Show items that are “new” this month as a separate section.
-
-If everything went well, you should see a list of produce items with images!
-
-![task3_complete](http://i66.tinypic.com/wvrbir.png)
