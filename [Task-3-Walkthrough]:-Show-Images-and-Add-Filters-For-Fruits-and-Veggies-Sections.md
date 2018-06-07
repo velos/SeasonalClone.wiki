@@ -1,6 +1,29 @@
 **Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
 
-## 1. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
+## 1. We want to show images for the produce! Add image property to ProduceItem if you haven't already.
+
+```kotlin
+data class ProduceItem(
+	//...
+	@SerializedName("imgURL") val imgURL: String
+	//...
+)
+```
+
+### Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
+
+### Add Glide to build.gradle:
+
+```kotlin
+//Glide for images
+implementation 'com.github.bumptech.glide:glide:4.4.0'
+```
+
+### Add INTERNET permission to Manifest:
+
+`<uses-permission android:name="android.permission.INTERNET" />`
+
+## 2. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
 
 Create a custom HeaderItemView and corresponding item_header.xml layout for the section headers.
 
@@ -28,7 +51,7 @@ internal class HeaderItemView @JvmOverloads constructor(
 }
 ```
 
-## 2. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
+## 3. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
 
 ```kotlin
 class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
