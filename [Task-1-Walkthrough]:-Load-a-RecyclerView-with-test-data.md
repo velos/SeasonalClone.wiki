@@ -146,6 +146,6 @@ For this project, let's stick to portrait mode. Add `android:screenOrientation="
 
 ### You should now have an app that loads these basic items in a recyclerview. Something that looks like:
 
-![task1_finished](http://i67.tinypic.com/25irnsk.png)
+![task1_finished](http://i65.tinypic.com/a252lk.png)
 
 Oh, you can remove the FAB. You won't need it.
