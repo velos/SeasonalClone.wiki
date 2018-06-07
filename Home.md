@@ -8,6 +8,8 @@ There are links for relevant reading under each of the tasks to help you out.
 
 # Task 1: Load a RecyclerView with test data
 
+Here, we just want to create a recyclerview and adapter and get it to work with some test data.
+
 ###  1. Create an item_produce.xml layout that shows produce name and produce type underneath in the recycler view. Something like this:
 
 ![item_produce](http://i63.tinypic.com/oh785c.png)
@@ -63,7 +65,9 @@ Oh, you can remove the FAB. You won't need it.
 
 ***
 
-# Task 2: Load Real Data for California
+# Task 2: Load In-season Produce for California in June
+
+We have a seasonal_metadata JSON file that contains data for produce items, and a seasonal_california json file for produce items specific to California. We want to use these files to load real produce items for California. Specifically, we only want to show items that are in-season for June!
 
 ### 1. Add both files (seasonal_metadata.json and seasonal_california.json) to assets directory
 
@@ -110,7 +114,6 @@ At this point, if you run the app, you should be able to see a list of all of th
 #### Now, we want to only see produce in June for California, so let's deserialize more data classes.
 Mimic the json structure, and you will be able to come up with data classes that encapsulate all of the JSON fields.
 
-
 #### Then, fix your parsing method to parse seasonal_california and apply a map/filter to only show California items in June.
 
 Run the app, and you should see a list of California produce items with either "Fruit" or "Vegetable" produce type.
@@ -121,40 +124,53 @@ Run the app, and you should see a list of California produce items with either "
 
 ***
 
-# Task 3: Create Custom BrowseItemView and Show Images
+# Task 3: Show Images and Add Filters For Fruits and Veggies Sections
 
-### 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
+We now want to show images of the produce next to the name/type of produce. Then, we will go ahead and divide the fruits and veggies into sections using a title, and display them in the recyclerview.
 
-> [Custom Views in Kotlin](https://antonioleiva.com/custom-views-android-kotlin/)
+## 1. We want to show images for the produce! 
 
-### 2. Add image property to ProduceItem if you haven't already.
+- Add an ImageView to the item_produce.xml layout.
 
-### 3. Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
+- Add image property to ProduceItem if you haven't already.
+
+- Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
 
 > [How to Use Glide](https://github.com/codepath/android_guides/wiki/Displaying-Images-with-the-Glide-Library)
 
-If everything went well, you should see a list of produce items with images!
+If that all went well, you should see a list of produce items with images!
 
 ![task3_complete](http://i66.tinypic.com/wvrbir.png)
 
+## 2. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
+
+- Create an item_header.xml layout for the section headers.
+
+## 3. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section. 
+
+> [Heterogeneous Layouts](https://guides.codepath.com/android/Heterogenous-Layouts-inside-RecyclerView)
+
+## 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with `display = true` value in metadata
+
+Here's an example of what it should look like at the end:
+
+![task1_complete2](http://i67.tinypic.com/ix7gop.png)  ![task4_complete1](http://i63.tinypic.com/5loxex.png) 
 
 ***
 
-# Task 4: Adding filters into Fruits and Veggies Sections
+# Task 4: Replace Views With Custom Views
 
-### 1. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
+This task will not have any functional difference from Task 3, but custom views are pretty common in most Android projects. We'll practice doing custom views in Kotlin by replacing item_produce.xml and item_header.xml
 
-#### Create a custom HeaderItemView and corresponding item_header.xml layout for the section headers.
+#### 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
 
-This should be pretty similar to your BrowseItemView, but will only contain a String for title.
+> [Custom Views in Kotlin](https://antonioleiva.com/custom-views-android-kotlin/)
 
-### 2. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
+#### 2. Create a custom HeaderItemView for item_header.xml layout for the section headers.
 
-> [Heterogeneous Layouts in Android](https://guides.codepath.com/android/Heterogenous-Layouts-inside-RecyclerView)
+This should be pretty similar to your BrowseItemView in terms of setup.
 
-### 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with `display = true` value in metadata
-
-Just change your sorting functionality to use a filter for display = true
+### 3. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section. Look into using the `SimpleViewHolder` class that we discussed so that you don't need to generate multiple ViewHolders.
 
 Here's an example of what it should look like at the end:
 
