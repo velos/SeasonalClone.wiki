@@ -160,7 +160,7 @@ Here's an example of what it should look like at the end:
 
 # Task 4: Replace Views With Custom Views
 
-This task will not have any functional difference from Task 3, but custom views are pretty common in most Android projects. We'll practice doing custom views in Kotlin by replacing item_produce.xml and item_header.xml
+This task will not have any functional difference from Task 3, but custom views are pretty common in most Android projects, so we'll be practicing them. Let's start by using custom views for item_produce.xml and item_header.xml.
 
 #### 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
 
