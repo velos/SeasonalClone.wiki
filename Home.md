@@ -50,6 +50,9 @@ val items = listOf(ProduceItem("Apples", "Fruit", "Apples are red."),
         ProduceItem("Broccoli", "Vegetable", "Broccoli looks like little trees."),
         ProduceItem("Carrot", "Vegetable", "Bunnies like carrots."))
 ```
+### 5. Stick to portrait-mode.
+
+For this project, let's stick to portrait mode.
 
 ### You should now have an app that loads these basic items in a recyclerview. Something that looks like:
 
