@@ -8,7 +8,7 @@ There are links for relevant reading under each of the tasks to help you out.
 
 # Task 1: Load a RecyclerView with test data
 
-###  1. Create an item_produce.xml layout that shows name and type of produce underneath in the recycler view. Something like this:
+###  1. Create an item_produce.xml layout that shows produce name and produce type underneath in the recycler view. Something like this:
 
 ![item_produce](http://i63.tinypic.com/oh785c.png)
 
