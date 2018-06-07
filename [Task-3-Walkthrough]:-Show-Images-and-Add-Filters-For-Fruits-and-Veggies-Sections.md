@@ -26,6 +26,11 @@ Add INTERNET permission to Manifest:
 `<uses-permission android:name="android.permission.INTERNET" />`
 
 
+If everything went well, you should see a list of produce items with images!
+
+![task3_complete](http://i66.tinypic.com/wvrbir.png)
+
+
 
 ## 2. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
 
