@@ -25,37 +25,34 @@ Add INTERNET permission to Manifest:
 
 `<uses-permission android:name="android.permission.INTERNET" />`
 
+
+
 ## 2. Group produce types “Herb”, “Legume”, “Nut”, and “Vegetable" all under Veggies section, and “Fruit” type into the Fruits section. The section headers should be “Fruits” and “Veggies”
 
 Create an item_header.xml layout for the section headers.
 ```xml
-xml here
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/browseItemView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white">
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignStart="@+id/tvName"
+        android:layout_below="@+id/tvName"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:letterSpacing="0.03"
+        android:textColor="@color/black"
+        android:textSize="@dimen/large_text_size" />
+
+</android.support.design.widget.CoordinatorLayout>
 ```
-
-```kotlin
-internal class HeaderItemView @JvmOverloads constructor(
-        context: Context,
-        attrs: AttributeSet? = null,
-        @AttrRes defStyleAttr: Int = 0,
-        @StyleRes defStyleRes: Int = 0
-) : LinearLayout(context, attrs, defStyleAttr, defStyleRes) {
-
-    private val headerText: TextView by bindView(R.id.tvHeader)
-
-    companion object {
-        fun inflate(parent: ViewGroup): HeaderItemView = parent.context.inflate(
-                R.layout.item_header, parent, false) as HeaderItemView
-    }
-
-    var header: String? = null
-        set(value) {
-            field = value
-            headerText.text = value
-
-        }
-}
-```
-
 ## 3. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
 
 ```kotlin
@@ -75,13 +72,14 @@ class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapt
 
     private fun sortItemsByHeader(items: List<ProduceItem>): List<Any> {
 
-       val sortedProduce = mutableListOf<Any>()
-        if (items.isNotEmpty()) {
-            sortedProduce.add( "Fruits")
-            sortedProduce.addAll(items.filter { item -> item.type == FRUIT_TYPE })
+        val displayItems = items.filter { item -> item.display }
+        val sortedProduce = mutableListOf<Any>()
+        if (displayItems.isNotEmpty()) {
+            sortedProduce.add("Fruits")
+            sortedProduce.addAll(displayItems.filter { displayItem -> displayItem.type == FRUIT_TYPE })
             sortedProduce.add("Veggies")
-            sortedProduce.addAll(items.filter { item ->
-                listOf(VEGETABLE_TYPE, HERB_TYPE, LEGUME_TYPE, NUT_TYPE).contains(item.type)
+            sortedProduce.addAll(displayItems.filter { displayItem ->
+                listOf(VEGETABLE_TYPE, HERB_TYPE, LEGUME_TYPE, NUT_TYPE).contains(displayItem.type)
             })
         }
 
@@ -94,50 +92,63 @@ class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapt
         private const val VIEW_TYPE_ITEM = 1
     }
 
-
     override fun getItemViewType(position: Int): Int {
         if (itemsWithHeaders[position] is ProduceItem) {
             return VIEW_TYPE_ITEM
         }
-
         return VIEW_TYPE_HEADER
     }
 
+
+    inner class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val headerLabel: TextView by bindView(R.id.tvHeader)
+    }
+
+    inner class BrowseItemViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+
+        val name: TextView by bindView(R.id.tvName)
+        val type: TextView by bindView(R.id.tvType)
+        val img: ImageView by bindView(R.id.ivProduce)
+
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
 
         return when (viewType) {
             VIEW_TYPE_ITEM -> {
-                val view = BrowseItemView.inflate(parent)
-                SimpleViewHolder(view)
+                val v = parent.context.inflate(R.layout.item_produce, parent, false)
+                BrowseItemViewHolder(v)
             }
             else -> {
-                val headerView = HeaderItemView.inflate(parent)
-                SimpleViewHolder(headerView)
+                val v = parent.context.inflate(R.layout.item_header, parent, false)
+                HeaderViewHolder(v)
             }
         }
-
-
     }
-
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (holder.itemViewType) {
             VIEW_TYPE_ITEM -> {
-                val itemHolder = holder as SimpleViewHolder<BrowseItemView>
-                itemHolder.view.produce = itemsWithHeaders[position] as ProduceItem
+                val itemHolder = holder as BrowseItemViewHolder
+                val item = itemsWithHeaders[position] as ProduceItem
+                itemHolder.name.text = item.name
+                itemHolder.type.text = item.type
+
+                Glide.with(holder.itemView)
+                        .load(item.imgURL)
+                        .into(itemHolder.img)
+
             }
             VIEW_TYPE_HEADER -> {
-                val headerHolder = holder as SimpleViewHolder<HeaderItemView>
-                headerHolder.view.header = itemsWithHeaders[position].toString()
+                val headerViewHolder = holder as HeaderViewHolder
+                val sectionTitle = itemsWithHeaders[position] as String
+                headerViewHolder.headerLabel.text = sectionTitle
             }
 
         }
     }
 
     override fun getItemCount(): Int = itemsWithHeaders.size
-
-
 }
 ```
 
@@ -161,8 +172,4 @@ if (displayItems.isNotEmpty()) {
 Here's an example of what it should look like at the end:
 
 ![task1_complete2](http://i67.tinypic.com/ix7gop.png)  ![task4_complete1](http://i63.tinypic.com/5loxex.png) 
-
-
-## *Bonus: Use a viewpager to show fruits in one tab, and veggies in another tab.
-## **Bonus: Show items that are “new” this month as a separate section.
 
