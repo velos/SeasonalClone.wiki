@@ -140,6 +140,9 @@ val adapter = SeasonalAdapter(items)
 //add adapter to RV
 recyclerView.adapter = adapter
 ```
+## Stick to portrait-mode.
+
+For this project, let's stick to portrait mode. Add `android:screenOrientation="portrait"` under MainActivity.
 
 ### You should now have an app that loads these basic items in a recyclerview. Something that looks like:
 
