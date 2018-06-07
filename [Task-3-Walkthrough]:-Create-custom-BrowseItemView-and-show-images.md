@@ -8,27 +8,16 @@ internal class BrowseItemView @JvmOverloads constructor(
         attrs: AttributeSet? = null,
         @AttrRes defStyleAttr: Int = 0,
         @StyleRes defStyleRes: Int = 0
-) : LinearLayout(context, attrs, defStyleAttr, defStyleRes), View.OnClickListener {
+) : LinearLayout(context, attrs, defStyleAttr, defStyleRes) {
 
     private val produceName: TextView by bindView(R.id.tvName)
     private val img: ImageView by bindView(R.id.ivProduce)
     private val produceType: TextView by bindView(R.id.tvType)
 
-
     companion object {
         fun inflate(parent: ViewGroup): BrowseItemView = parent.context.inflate(
                 R.layout.item_produce, parent, false) as BrowseItemView
     }
-
-    interface OnClickListener {
-        fun onClick(v: BrowseItemView)
-    }
-
-    override fun onClick(v: View) {
-        onClickListener?.onClick(this)
-    }
-
-    var onClickListener: OnClickListener? = null
 
     override fun onFinishInflate() {
         super.onFinishInflate()
