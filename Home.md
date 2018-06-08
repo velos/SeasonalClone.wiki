@@ -18,12 +18,13 @@ For this project, let's stick to portrait mode.
 
 ![item_produce](http://i63.tinypic.com/oh785c.png)
 
+###  2. Create a recyclerview to hold your data.
 
-###  2. Create a data model for ProduceItem with name and type. You will be needing this to populate a list of ProduceItems into the recyclerview.
+###  3. Create a data model for ProduceItem with name and type. You will be needing this to populate a list of ProduceItems into the recyclerview.
 
 > [Kotlin Data Classes](https://kotlinlang.org/docs/reference/data-classes.html)
 
-### 3. Use bindView/Kotterknife for binding views using KotterKnife  at https://github.com/JakeWharton/kotterknife
+### 4. Use bindView/Kotterknife for binding views using KotterKnife  at https://github.com/JakeWharton/kotterknife
 
 You can just copy ButterKnife.kt into your project: [ButterKnife.kt](https://github.com/JakeWharton/kotterknife/blob/master/src/main/kotlin/kotterknife/ButterKnife.kt)
 
@@ -43,7 +44,7 @@ In your MainActivity, make sure you use it to bind to the RecyclerView.
 > [Kotlin Extensions](https://kotlinlang.org/docs/reference/extensions.html)
 
 
-### 4. Create a list of fake ProduceItems and populate into the recycler view.
+### 5. Create a list of fake ProduceItems and populate into the recycler view.
 
 Set up MainActivity to populate your RecyclerView, and add some fake data through the adapter.
 
