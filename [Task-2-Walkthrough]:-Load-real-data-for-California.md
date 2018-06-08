@@ -140,5 +140,5 @@ Run the app, and you should see a list of California produce items with either "
 
 ***
 
-You can checkout the solution branch at solutions/task2-loadRealData
+### You can checkout the solution branch at solutions/task2-loadRealData
  
