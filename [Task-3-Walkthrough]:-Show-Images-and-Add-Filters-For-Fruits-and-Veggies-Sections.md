@@ -79,14 +79,13 @@ class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapt
 
     private fun sortItemsByHeader(items: List<ProduceItem>): List<Any> {
 
-        val displayItems = items.filter { item -> item.display }
         val sortedProduce = mutableListOf<Any>()
-        if (displayItems.isNotEmpty()) {
+        if (items.isNotEmpty()) {
             sortedProduce.add("Fruits")
-            sortedProduce.addAll(displayItems.filter { displayItem -> displayItem.type == FRUIT_TYPE })
+            sortedProduce.addAll(items.filter { item -> item.type == FRUIT_TYPE })
             sortedProduce.add("Veggies")
-            sortedProduce.addAll(displayItems.filter { displayItem ->
-                listOf(VEGETABLE_TYPE, HERB_TYPE, LEGUME_TYPE, NUT_TYPE).contains(displayItem.type)
+            sortedProduce.addAll(items.filter { item ->
+                listOf(VEGETABLE_TYPE, HERB_TYPE, LEGUME_TYPE, NUT_TYPE).contains(item.type)
             })
         }
 
