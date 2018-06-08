@@ -155,6 +155,8 @@ Here's an example of what it should look like at the end:
 
 ![task1_complete2](http://i67.tinypic.com/ix7gop.png)  ![task4_complete1](http://i63.tinypic.com/5loxex.png) 
 
+***
+You can checkout the solution branch at solutions/task4-customview
 
 ## *Bonus: Use a viewpager to show fruits in one tab, and veggies in another tab.
 ## **Bonus: Show items that are “new” this month as a separate section.
