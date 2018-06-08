@@ -153,4 +153,4 @@ Oh, you can remove the FAB. You won't need it.
 
 ***
 
-You can checkout the solution branch at solutions/task1-setupRecyclerView
+### You can checkout the solution branch at solutions/task1-setupRecyclerView
