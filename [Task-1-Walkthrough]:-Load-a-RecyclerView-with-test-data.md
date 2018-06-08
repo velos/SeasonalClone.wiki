@@ -53,8 +53,28 @@ This is how my item_produce.xml looks:
 
 </android.support.design.widget.CoordinatorLayout>
 ```
+## 2. Create a RecyclerView layout. 
+This is how my content_main.xml looks:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".MainActivity"
+    tools:showIn="@layout/activity_main">
 
-## 2. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/rvProduce"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</android.support.design.widget.CoordinatorLayout>
+```
+
+## 3. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
 
 Use Kotlin's `data class` to define the model for ProduceItem:
 
