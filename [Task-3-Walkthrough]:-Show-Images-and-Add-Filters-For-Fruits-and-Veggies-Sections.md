@@ -2,6 +2,8 @@
 
 ## 1. We want to show images for the produce! 
 
+Add an ImageView to the item_produce.xml layout.
+
 Add image property to ProduceItem if you haven't already.
 
 ```kotlin
