@@ -54,24 +54,17 @@ This is how my item_produce.xml looks:
 </android.support.design.widget.CoordinatorLayout>
 ```
 ## 2. Create a RecyclerView layout. 
-This is how my content_main.xml looks:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/white"
-    tools:context=".MainActivity"
-    tools:showIn="@layout/activity_main">
+Remember to add the RecyclerView support library to your project by adding the following to your app module's `build.gradle` file:
+`dependencies {
+    implementation 'com.android.support:recyclerview-v7:27.1.1'
+}`
 
+Add the `RecyclerView` in your activity layout XML:
+```xml
     <android.support.v7.widget.RecyclerView
         android:id="@+id/rvProduce"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
-</android.support.design.widget.CoordinatorLayout>
 ```
 
 ## 3. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
@@ -87,7 +80,7 @@ data class ProduceItem(
 ```
 
 
-## 3. Use bindView/Kotterknife for binding views using KotterKnife  at https://github.com/JakeWharton/kotterknife
+## 4. Use bindView/Kotterknife for binding views using KotterKnife  at https://github.com/JakeWharton/kotterknife
 
 You can just copy ButterKnife.kt into your project: [ButterKnife.kt](https://github.com/JakeWharton/kotterknife/blob/master/src/main/kotlin/kotterknife/ButterKnife.kt)
 
@@ -96,12 +89,8 @@ In your MainActivity, make sure you use it to bind to the RecyclerView:
 ```kotlin
 private val recyclerView: RecyclerView by bindView(R.id.rvProduce)
 ```
-Don't forget to add the RecyclerView support library to your project by adding the following to your app module's `build.gradle` file:
-`dependencies {
-    implementation 'com.android.support:recyclerview-v7:27.1.1'
-}`
 
-## Use a RecyclerView/adapter for loading data
+## 5. Use a RecyclerView/adapter for loading data
 Create the adapter for loading a list of ProduceItems.
 
 ```kotlin
@@ -146,7 +135,7 @@ fun Context.inflate(@LayoutRes resource: Int, root: ViewGroup?, attachToRoot: Bo
         LayoutInflater.from(this).inflate(resource, root, attachToRoot)
 ```
 
-## Create a list of fake ProduceItems and populate into the recycler view.
+## 6. Create a list of fake ProduceItems and populate into the recycler view.
 
 Set up MainActivity to populate your RecyclerView, and add some fake data through the adapter.
 In onCreate(),
