@@ -1,5 +1,9 @@
 **Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
 
+## 0. Stick to portrait-mode.
+
+For this project, let's stick to portrait mode. Add `android:screenOrientation="portrait"` under MainActivity.
+
 ## 1. Create an item_produce.xml layout that shows name and type of produce underneath in the recycler view. Something like this:
 
 ![item_produce](http://i63.tinypic.com/oh785c.png)
@@ -140,10 +144,6 @@ val adapter = SeasonalAdapter(items)
 //add adapter to RV
 recyclerView.adapter = adapter
 ```
-## Stick to portrait-mode.
-
-For this project, let's stick to portrait mode. Add `android:screenOrientation="portrait"` under MainActivity.
-
 ### You should now have an app that loads these basic items in a recyclerview. Something that looks like:
 
 ![task1_finished](http://i65.tinypic.com/a252lk.png)
