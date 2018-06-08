@@ -76,6 +76,10 @@ In your MainActivity, make sure you use it to bind to the RecyclerView:
 ```kotlin
 private val recyclerView: RecyclerView by bindView(R.id.rvProduce)
 ```
+Don't forget to add the RecyclerView support library to your project by adding the following to your app module's `build.gradle` file:
+`dependencies {
+    implementation 'com.android.support:recyclerview-v7:27.1.1'
+}`
 
 ## Use a RecyclerView/adapter for loading data
 Create the adapter for loading a list of ProduceItems.
