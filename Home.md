@@ -152,7 +152,7 @@ If that all went well, you should see a list of produce items with images!
 
 > [Heterogeneous Layouts](https://guides.codepath.com/android/Heterogenous-Layouts-inside-RecyclerView)
 
-## 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with `display = true` value in metadata
+## 4. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with `display = true` value in metadata
 
 Here's an example of what it should look like at the end:
 
