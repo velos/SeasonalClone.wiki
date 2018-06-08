@@ -2,7 +2,7 @@
 
 ## 0. Stick to portrait-mode.
 
-For this project, let's stick to portrait mode. Add `android:screenOrientation="portrait"` under MainActivity.
+For this project, let's stick to portrait mode. Add `android:screenOrientation="portrait"` under MainActivity in AndroidManifest.xml.
 
 ## 1. Create an item_produce.xml layout that shows name and type of produce underneath in the recycler view. Something like this:
 
