@@ -10,6 +10,10 @@ There are links for relevant reading under each of the tasks to help you out.
 
 Here, we just want to create a recyclerview and adapter and get it to work with some test data.
 
+### 0. Stick to portrait-mode.
+
+For this project, let's stick to portrait mode.
+
 ###  1. Create an item_produce.xml layout that shows produce name and produce type underneath in the recycler view. Something like this:
 
 ![item_produce](http://i63.tinypic.com/oh785c.png)
@@ -52,9 +56,6 @@ val items = listOf(ProduceItem("Apples", "Fruit", "Apples are red."),
         ProduceItem("Broccoli", "Vegetable", "Broccoli looks like little trees."),
         ProduceItem("Carrot", "Vegetable", "Bunnies like carrots."))
 ```
-### 5. Stick to portrait-mode.
-
-For this project, let's stick to portrait mode.
 
 ### You should now have an app that loads these basic items in a recyclerview. Something that looks like:
 
