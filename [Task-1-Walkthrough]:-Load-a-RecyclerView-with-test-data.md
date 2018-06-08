@@ -149,3 +149,8 @@ For this project, let's stick to portrait mode. Add `android:screenOrientation="
 ![task1_finished](http://i65.tinypic.com/a252lk.png)
 
 Oh, you can remove the FAB. You won't need it.
+
+
+***
+
+You can checkout the solution branch at solutions/task1-setupRecyclerView
