@@ -66,7 +66,7 @@ internal class HeaderItemView @JvmOverloads constructor(
 }
 ```
 
-## 2. Modify your adapter to use SimpleViewHolder to replace the multiple ViewHolders.
+## 3. Modify your adapter to use SimpleViewHolder to replace the multiple ViewHolders.
 
 ```kotlin
 class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
