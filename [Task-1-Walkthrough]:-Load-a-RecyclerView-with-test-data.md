@@ -12,18 +12,12 @@ This is how my item_produce.xml looks:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="@color/white"
+    android:background="@android:color/white"
     android:id="@+id/browseItemView">
-
-    <RelativeLayout
-        android:id="@+id/rlBrowseItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp">
 
         <TextView
             android:id="@+id/tvName"
@@ -35,7 +29,7 @@ This is how my item_produce.xml looks:
             android:letterSpacing="0.05"
             tools:text="Apples"
             android:textColor="@color/colorPrimary"
-            android:textSize="@dimen/large_text_size"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
         <TextView
@@ -46,13 +40,11 @@ This is how my item_produce.xml looks:
             android:layout_below="@+id/tvName"
             android:letterSpacing="0.08"
             tools:text="Fruit"
-            android:textColor="@color/gray"
-            android:textSize="@dimen/small_text_size" />
-
+            android:textColor="@android:color/darker_gray"
+            android:textSize="16sp" />
     </RelativeLayout>
-
-</android.support.design.widget.CoordinatorLayout>
 ```
+
 ## 2. Create a RecyclerView layout. 
 Remember to add the RecyclerView support library to your project by adding the following to your app module's `build.gradle` file:
 `dependencies {
