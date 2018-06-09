@@ -20,7 +20,7 @@ For this project, let's stick to portrait mode.
 
 ###  2. Create a recyclerview to hold your data.
 
-###  3. Create a data model for ProduceItem with name and type. You will be needing this to populate a list of ProduceItems into the recyclerview.
+###  3. Create a data model for ProduceItem with name, type, and description. You will be needing this to populate a list of ProduceItems into the recyclerview.
 
 > [Kotlin Data Classes](https://kotlinlang.org/docs/reference/data-classes.html)
 
