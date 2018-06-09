@@ -47,6 +47,7 @@ This is how my item_produce.xml looks:
 
 ## 2. Create a RecyclerView layout. 
 Remember to add the RecyclerView support library to your project by adding the following to your app module's `build.gradle` file:
+
 `dependencies {
     implementation 'com.android.support:recyclerview-v7:27.1.1'
 }`
