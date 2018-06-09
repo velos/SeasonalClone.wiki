@@ -32,7 +32,7 @@ You can just copy ButterKnife.kt into your project: [ButterKnife.kt](https://git
 
 In your MainActivity, make sure you use it to bind to the RecyclerView.
 
-#### Use a RecyclerView/adapter for loading data
+#### 5. Use a RecyclerView/adapter for loading data
 - Create the adapter for loading a list of ProduceItems.
 
 - We'll need to inflate view in our adapter, and it seems useful to create as an extension function if we'll be reusing it. Try creating an extension function for Context.inflate for the situation where you need to use 
@@ -44,7 +44,7 @@ In your MainActivity, make sure you use it to bind to the RecyclerView.
 > [Kotlin Extensions](https://kotlinlang.org/docs/reference/extensions.html)
 
 
-### 5. Create a list of fake ProduceItems and populate into the recycler view.
+### 6. Create a list of fake ProduceItems and populate into the recycler view.
 
 Set up MainActivity to populate your RecyclerView, and add some fake data through the adapter.
 
