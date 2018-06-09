@@ -158,7 +158,7 @@ class SeasonalAdapter(private val items: List<ProduceItem>) : RecyclerView.Adapt
 }
 ```
 
-## 3. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with display = true value in metadata
+## 4. Oh no! Some puppy images got mixed into the produce images. Use a filter to only show items with display = true value in metadata
 
 Add display property to ProduceItem if you haven't already.
 
