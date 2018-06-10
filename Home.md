@@ -138,7 +138,8 @@ We now want to show images of the produce next to the name/type of produce. Then
 
 - Use Glide to populate your ImageViews. Make sure to add INTERNET permission to your Manifest!
 
-> [How to Use Glide](https://github.com/codepath/android_guides/wiki/Displaying-Images-with-the-Glide-Library)
+> [How to Use Glide](https://github.com/codepath/android_guides/wiki/Displaying-Images-with-the-Glide-Library/db3656569ab0a10ab3d27a94c1f55bcb2125a6bc)
+You can use glide version 4.4.0 instead.
 
 If that all went well, you should see a list of produce items with images!
 
