@@ -39,26 +39,24 @@ If everything went well, you should see a list of produce items with images!
 Create an item_header.xml layout for the section headers.
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/browseItemView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/white">
+    android:background="@android:color/white">
 
     <TextView
         android:id="@+id/tvHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignStart="@+id/tvName"
-        android:layout_below="@+id/tvName"
         android:layout_marginBottom="16dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="24dp"
         android:letterSpacing="0.03"
-        android:textColor="@color/black"
-        android:textSize="@dimen/large_text_size" />
+        android:textColor="@android:color/black"
+        android:textSize="20sp" />
 
-</android.support.design.widget.CoordinatorLayout>
+</RelativeLayout>
 ```
 ## 3. Modify your adapter to use getItemViewType and create a heterogeneous layout with Veggies section and Fruits section
 
