@@ -19,11 +19,6 @@ internal class BrowseItemView @JvmOverloads constructor(
                 R.layout.item_produce, parent, false) as BrowseItemView
     }
 
-    override fun onFinishInflate() {
-        super.onFinishInflate()
-        setOnClickListener(this)
-    }
-
     var produce: ProduceItem? = null
 
         set(value) {
