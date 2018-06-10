@@ -172,5 +172,6 @@ Here's an example of what it should look like at the end:
 ### You can checkout the solution branch at solutions/task4-customview
 
 ***
-#### *Bonus: Show items that are “new” this month as a separate section.
+#### *Bonus: Show items that are “new” this month as a separate section. Then, use month picker to dynamically load what's new this month based on the month selected. 
+
 #### **Bonus: Use a viewpager to show fruits in one tab, and veggies in another tab.
