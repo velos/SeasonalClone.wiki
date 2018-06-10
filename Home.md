@@ -164,7 +164,7 @@ Here's an example of what it should look like at the end:
 
 This task will not have any functional difference from Task 3, but custom views are pretty common in most Android projects, so we'll be practicing them. Let's start by using custom views for item_produce.xml and item_header.xml.
 
-#### 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
+#### 1. Create a custom view called BrowseItemView that holds the items from item_produce. This new view can be used by RecyclerView/adapter to load data.
 
 > [Custom Views in Kotlin](https://antonioleiva.com/custom-views-android-kotlin/)
 
