@@ -1,6 +1,6 @@
 **Detailed Walkthrough**. Only consult this page if you are having difficulty completing the task or wish to check your work.
 
-## 1. Replace item_produce with a custom view called BrowseItemView that can be used by RecyclerView/adapter to load data.
+## 1. Create a custom view called BrowseItemView that holds the items from item_produce. This new view can be used by RecyclerView/adapter to load data.
 
 ```kotlin
 internal class BrowseItemView @JvmOverloads constructor(
@@ -40,6 +40,8 @@ internal class BrowseItemView @JvmOverloads constructor(
 }
 ```
 
+Remember to update `item_produce.xml` to use your new view class!
+
 ## 2. Create a custom HeaderItemView for the corresponding item_header.xml layout for the section headers.
 
 ```kotlin
@@ -65,6 +67,8 @@ internal class HeaderItemView @JvmOverloads constructor(
         }
 }
 ```
+
+Again, update the corresponding XML file to reference your new view.
 
 ## 3. Modify your adapter to use SimpleViewHolder to replace the multiple ViewHolders.
 
